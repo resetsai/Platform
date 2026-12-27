@@ -67,6 +67,15 @@ public class BuiltInCoreRegistry<T> {
         this.put(this.dataDriven, identifier, value);
     }
     
+    /** Names used by VanillaBackport 1.2.2 for the same key-returning operations. */
+    public <E extends T> RegistryKey<T> registerKey(String name, Function<RegistryKey<T>, E> value) {
+        return register(name, value);
+    }
+
+    public RegistryKey<T> registerKey(String name, T value) {
+        return register(name, value);
+    }
+
     public <E extends T> RegistryKey<T> register(String name, Function<RegistryKey<T>, E> value) {
         RegistryKey<T> key = RegistryKey.of(this.modId, name);
         this.registerInternal(key.location(), value.apply(key));
